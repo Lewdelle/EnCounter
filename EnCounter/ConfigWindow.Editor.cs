@@ -393,7 +393,7 @@ public sealed partial class ConfigWindow
                 WechsleArt(regel, istEmote, art);
 
             ImGui.TextColored(Theme.Muted, istEmote
-                ? Loc.T("Counts emotes like /hug or /pet, taken straight from the game.", "Zählt Emotes wie /hug oder /pet, direkt aus dem Spiel.")
+                ? Loc.T("Counts emotes like /hug or /dote, taken straight from the game.", "Zählt Emotes wie /hug oder /dote, direkt aus dem Spiel.")
                 : Loc.T("Counts chat messages containing one of your trigger words.", "Zählt Chatnachrichten, die eines deiner Triggerwörter enthalten."));
 
             if (artMerker is not null && artMerker.Regel == regel)

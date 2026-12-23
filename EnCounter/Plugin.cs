@@ -229,7 +229,7 @@ public sealed partial class Plugin : IDalamudPlugin
         MerkeAenderung();
 
         var zeigende = RulePriority.Winner(
-            passende.Where(r => gezaehlt.Contains(CounterScope.ForEvent(r, e))));
+            passende.Where(r => gezaehlt.Contains(CounterScope.ForEvent(r, e))), IstEmote(e.Channel));
 
         if (zeigende is null)
             return;

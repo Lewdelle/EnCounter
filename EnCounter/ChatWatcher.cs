@@ -36,7 +36,8 @@ public sealed class ChatWatcher : IDisposable
                 $"sender='{message.Sender.TextValue}' name='{name}' world={world} " +
                 $"text='{message.Message.TextValue}'");
 
-        if (!Enum.IsDefined(typeof(ChatChannel), kanal))
+        // Standard-Emotes meldet schon der EmoteWatcher, sonst zählen sie doppelt.
+        if (!Enum.IsDefined(typeof(ChatChannel), kanal) || kanal == (int)ChatChannel.StandardEmote)
             return;
 
         if (string.IsNullOrEmpty(name))

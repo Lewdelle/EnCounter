@@ -228,14 +228,17 @@ public sealed partial class ConfigWindow
         save();
     }
 
-    private static (string Name, string Zusatz) Vorlagentext(RulePreset vorlage) => vorlage switch
+    private (string Name, string Zusatz) Vorlagentext(RulePreset vorlage) => vorlage switch
     {
-        RulePreset.Hug => (Loc.T("Hug", "Umarmen"), "/hug, /embrace"),
-        RulePreset.Pet => (Loc.T("Pet", "Streicheln"), "/pet"),
-        RulePreset.Dote => (Loc.T("Dote", "Kussregen"), "/dote"),
+        RulePreset.Hug => (Loc.T("Hug", "Umarmen"), Befehle(vorlage)),
+        RulePreset.Pet => (Loc.T("Pet", "Streicheln"), Befehle(vorlage)),
+        RulePreset.Dote => (Loc.T("Dote", "Kussregen"), Befehle(vorlage)),
         RulePreset.Chat => (Loc.T("Words in chat", "Wörter im Chat"), Loc.T("e.g. love you", "z. B. hab dich lieb")),
         _ => (Loc.T("Empty rule", "Leere Regel"), Loc.T("set up yourself", "selbst einrichten")),
     };
+
+    private string Befehle(RulePreset vorlage) =>
+        string.Join(", ", RulePresets.EmoteIds(vorlage).Select(id => EmoteCatalog.Find(data, id)?.Command).OfType<string>());
 
     private void DrawRegelkarte(int index, Rule regel)
     {
@@ -332,7 +335,7 @@ public sealed partial class ConfigWindow
             ImGui.SetTooltip($"{Loc.T("Move down.", "Nach unten.")} {reihenfolge}");
 
         ImGui.SameLine();
-        if (Widgets.IconButton("dup", FontAwesomeIcon.Copy, Loc.T("Duplicate: same settings, own counter, starting at zero.", "Duplizieren: gleiche Einstellungen, eigener Zähler, der bei null beginnt.")))
+        if (Widgets.IconButton("dup", FontAwesomeIcon.Copy, Loc.T("Duplicate: same settings. Rules for the same emotes or words share their count.", "Duplizieren: gleiche Einstellungen. Regeln für dieselben Emotes oder Wörter teilen sich den Stand.")))
         {
             config.Rules.Insert(ausgewaehlt + 1, regel.Copy($"{regel.Name} {Loc.T("(copy)", "(Kopie)")}"));
             ausgewaehlt++;

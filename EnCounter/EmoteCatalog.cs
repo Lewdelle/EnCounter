@@ -44,5 +44,7 @@ public static class EmoteCatalog
 
     public static uint IconOf(IDataManager data, uint id) => Find(data, id)?.Icon ?? 0;
 
-    public static string NameOf(IDataManager data, uint id) => Find(data, id)?.Name ?? $"#{id}";
+    public static string NameOf(IDataManager data, uint id) => id == 0
+        ? Loc.T("Custom emote (/em)", "Eigenes Emote (/em)")
+        : Find(data, id)?.Name ?? $"#{id}";
 }

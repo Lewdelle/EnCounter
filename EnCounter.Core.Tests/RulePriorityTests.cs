@@ -25,7 +25,7 @@ public class RulePriorityTests
         var allgemein = Regel("Pet", emotes: [105]);
         var persoenlich = Regel("Pet Mia", ["Marianne@Shiva"], [105]);
 
-        Assert.Equal(persoenlich, RulePriority.Winner([allgemein, persoenlich]));
+        Assert.Equal(persoenlich, RulePriority.Winner([allgemein, persoenlich], emote: true));
     }
 
     [Fact]
@@ -34,8 +34,8 @@ public class RulePriorityTests
         var allgemein = Regel("Pet", emotes: [105]);
         var persoenlich = Regel("Pet Mia", ["Marianne"], [105]);
 
-        Assert.Equal(persoenlich, RulePriority.Winner([allgemein, persoenlich]));
-        Assert.Equal(persoenlich, RulePriority.Winner([persoenlich, allgemein]));
+        Assert.Equal(persoenlich, RulePriority.Winner([allgemein, persoenlich], emote: true));
+        Assert.Equal(persoenlich, RulePriority.Winner([persoenlich, allgemein], emote: true));
     }
 
     [Fact]
@@ -44,7 +44,7 @@ public class RulePriorityTests
         var alle = Regel("Alles");
         var nurDote = Regel("Dote", emotes: [146]);
 
-        Assert.Equal(nurDote, RulePriority.Winner([alle, nurDote]));
+        Assert.Equal(nurDote, RulePriority.Winner([alle, nurDote], emote: true));
     }
 
     [Fact]
@@ -53,7 +53,7 @@ public class RulePriorityTests
         var nurDote = Regel("Dote", emotes: [146]);
         var nurMia = Regel("Mia", ["Marianne"]);
 
-        Assert.Equal(nurMia, RulePriority.Winner([nurDote, nurMia]));
+        Assert.Equal(nurMia, RulePriority.Winner([nurDote, nurMia], emote: true));
     }
 
     [Fact]
@@ -62,12 +62,49 @@ public class RulePriorityTests
         var a = Regel("A", ["Marianne"], [105]);
         var b = Regel("B", ["Vivia"], [105]);
 
-        Assert.Equal(a, RulePriority.Winner([a, b]));
+        Assert.Equal(a, RulePriority.Winner([a, b], emote: true));
+    }
+
+    [Fact]
+    public void Uebrige_Woerter_einer_Emote_Regel_zaehlen_nicht()
+    {
+        var alle = Regel("Alles");
+        var mitResten = Regel("Reste");
+        mitResten.TriggerTexts = ["love"];
+
+        Assert.Equal(alle, RulePriority.Winner([alle, mitResten], emote: true));
+    }
+
+    [Fact]
+    public void Uebrige_Emotes_einer_Chatregel_zaehlen_nicht()
+    {
+        var chat = Regel("Chat");
+        chat.Channels = [ChatChannel.Say];
+        var mitResten = Regel("Reste", emotes: [105]);
+        mitResten.Channels = [ChatChannel.Say];
+        var mitWoertern = Regel("Wörter");
+        mitWoertern.Channels = [ChatChannel.Say];
+        mitWoertern.TriggerTexts = ["love"];
+
+        Assert.Equal(chat, RulePriority.Winner([chat, mitResten], emote: false));
+        Assert.Equal(mitWoertern, RulePriority.Winner([chat, mitResten, mitWoertern], emote: false));
+    }
+
+    [Fact]
+    public void Gemischte_Regel_zaehlt_je_nach_Ereignis()
+    {
+        var allgemein = Regel("Alles");
+        var gemischt = Regel("Gemischt");
+        gemischt.Channels = [ChatChannel.StandardEmote, ChatChannel.Say];
+        gemischt.TriggerTexts = ["love"];
+
+        Assert.Equal(gemischt, RulePriority.Winner([allgemein, gemischt], emote: false));
+        Assert.Equal(allgemein, RulePriority.Winner([allgemein, gemischt], emote: true));
     }
 
     [Fact]
     public void Ohne_passende_Regel_gibt_es_keinen_Gewinner()
     {
-        Assert.Null(RulePriority.Winner([]));
+        Assert.Null(RulePriority.Winner([], emote: true));
     }
 }

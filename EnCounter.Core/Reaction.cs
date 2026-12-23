@@ -31,7 +31,7 @@ public sealed class ReactionScheduler
     public bool IsWaiting => pending is not null;
 
     public static Rule? Pick(IEnumerable<Rule> matching) =>
-        RulePriority.Winner(matching.Where(r => r.ReactionEnabled && (r.ReactionKind != ReactionEmote.Custom || r.ReactionEmoteIds.Count > 0)));
+        RulePriority.Winner(matching.Where(r => r.ReactionEnabled && (r.ReactionKind != ReactionEmote.Custom || r.ReactionEmoteIds.Count > 0)), emote: true);
 
     public PendingReaction? Plan(IEnumerable<Rule> matching, IncomingEvent e, uint entityId, DateTime now, Random random)
     {

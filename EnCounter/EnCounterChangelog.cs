@@ -4,6 +4,20 @@ public static class EnCounterChangelog
 {
     public static readonly IReadOnlyList<ChangelogEntry> Entries =
     [
+        new("1.0.0.1", "2026-12-23")
+        {
+            Fixes =
+            [
+                new("Rules for all emotes counted some emotes twice.",
+                    "Regeln für alle Emotes zählten manche Emotes doppelt."),
+                new("Hidden leftovers in a rule could decide which rule shows its title.",
+                    "Ausgeblendete Reste in einer Regel konnten bestimmen, welche Regel ihren Titel zeigt."),
+                new("Custom emotes (/em) showed up as #0 in the counts.",
+                    "Eigene Emotes (/em) standen in den Zählern als #0."),
+                new("Tooltip for duplicating a rule was wrong: the count is shared.",
+                    "Hinweis beim Duplizieren war falsch: Der Stand wird geteilt."),
+            ],
+        },
         new("1.0.0.0", "2026-12-23")
         {
             Infos =

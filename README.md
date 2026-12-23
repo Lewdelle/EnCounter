@@ -98,7 +98,7 @@ others, or both. The counter always belongs to the *other* person — a tally on
 name would say nothing.
 
 **A cooldown per person** keeps a macro from running the number up. Three seconds by
-default; it locks per rule *and* per person, so one busy emoter cannot block everyone
+default; it locks per event *and* per person, so one busy emoter cannot block everyone
 else. Set it to zero to count every single event.
 
 ## Automatic reaction
