@@ -1,0 +1,44 @@
+name: Report a bug
+description: Something does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports are public. Please leave out private images, names and chats.
+        For anything private, write to peaches@sluttysophie.de.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What do you do to make it happen?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      description: Shown at the top of the EnCounter window. Filled in when you come from the plugin.
+    validations:
+      required: true
+  - type: input
+    id: honorific
+    attributes:
+      label: Honorific version
+  - type: input
+    id: rule
+    attributes:
+      label: Rule
+      description: The rule it happens with, if any: emote or chat, and its title template.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots, or red lines from the log (/xllog).
