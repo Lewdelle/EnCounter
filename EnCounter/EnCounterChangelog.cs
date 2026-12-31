@@ -4,6 +4,14 @@ public static class EnCounterChangelog
 {
     public static readonly IReadOnlyList<ChangelogEntry> Entries =
     [
+        new("1.0.1", "2026-12-31")
+        {
+            Fixes =
+            [
+                new("The About tab showed outdated email addresses for bug reports and ideas.",
+                    "Im Info-Tab standen veraltete E-Mail-Adressen für Fehler und Ideen."),
+            ],
+        },
         new("1.0.0.1", "2026-12-23")
         {
             Fixes =

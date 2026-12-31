@@ -23,9 +23,9 @@ public static class EnCounterAbout
         [
             new(new("Report a bug", "Fehler melden"),
                 new("Something doesn't work as it should.", "Etwas funktioniert nicht so, wie es soll."),
-                Repository, "bug_report.yml", "peaches@sluttysophie.de"),
+                Repository, "bug_report.yml", "peaches@lewdelle.de"),
             new(new("Ideas and feedback", "Ideen und Feedback"),
                 new("Something is missing or could work better.", "Etwas fehlt oder könnte besser sein."),
-                Repository, "feature_request.yml", "lewdelle@sluttysophie.de"),
+                Repository, "feature_request.yml", "ideas@lewdelle.de"),
         ]);
 }

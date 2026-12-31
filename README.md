@@ -170,8 +170,8 @@ counting and titles without touching your rules. *Diagnostics*, also available a
 
 ## Contact
 
-- Bugs: [form](https://github.com/Lewdelle/EnCounter/issues/new?template=bug_report.yml) or peaches@sluttysophie.de
-- Ideas and feedback: [form](https://github.com/Lewdelle/EnCounter/issues/new?template=feature_request.yml) or lewdelle@sluttysophie.de
+- Bugs: [form](https://github.com/Lewdelle/EnCounter/issues/new?template=bug_report.yml) or peaches@lewdelle.de
+- Ideas and feedback: [form](https://github.com/Lewdelle/EnCounter/issues/new?template=feature_request.yml) or ideas@lewdelle.de
 
 Reports on GitHub are public. Write an email for anything private.
 
