@@ -8,6 +8,10 @@ public static class ChangelogView
 {
     public static void Draw(ChangelogEntry entry, float width)
     {
+        var separatorHeight = Widgets.S(1f);
+        Bite.NeonLine(ImGui.GetWindowDrawList(), ImGui.GetCursorScreenPos(), width, separatorHeight);
+        ImGui.Dummy(new Vector2(width, separatorHeight));
+
         Group(Loc.T("Info", "Infos"), FontAwesomeIcon.InfoCircle, Theme.Cyan, entry.Infos, width);
         Group("Features", FontAwesomeIcon.Star, Theme.Accent, entry.Features, width);
         Group(Loc.T("Changes", "Änderungen"), FontAwesomeIcon.SyncAlt, Theme.Violet, entry.Changes, width);

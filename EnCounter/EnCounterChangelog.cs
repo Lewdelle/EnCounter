@@ -4,6 +4,14 @@ public static class EnCounterChangelog
 {
     public static readonly IReadOnlyList<ChangelogEntry> Entries =
     [
+        new("1.1.0", "2027-01-02")
+        {
+            Features =
+            [
+                new("A Support on Ko-fi button lets you support Lewdelle.",
+                    "Mit dem Knopf „Auf Ko-fi unterstützen“ kannst du Lewdelle unterstützen."),
+            ],
+        },
         new("1.0.1", "2026-12-31")
         {
             Fixes =
